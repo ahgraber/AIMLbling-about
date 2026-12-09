@@ -1,34 +1,13 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
   extends: [
-    "config:best-practices",
-    "docker:enableMajor",
-    "helpers:pinGitHubActionDigestsToSemver",
-    ":automergePr", // ":automergeBranch",
-    ":automergeDigest",
-    ":configMigration",
-    ":dependencyDashboard",
-    ":disableRateLimiting",
-    ":docker",
-    ":enablePreCommit",
-    // ":rebaseStalePrs",
-    ":renovatePrefix",
-    ":semanticCommits",
-    ":separateMultipleMajorReleases",
-    ":separateMultipleMinorReleases",
-    ":separatePatchReleases",
-    ":timezone(America/New_York)",
-    "github>ninerealmlabs/precommit-template//.github/renovate/autoMerge.json5",
-    "github>ninerealmlabs/precommit-template//.github/renovate/customManagers.json5",
-    "github>ninerealmlabs/precommit-template//.github/renovate/labels.json5",
-    "github>ninerealmlabs/precommit-template//.github/renovate/packageRules.json5",
-    "github>ninerealmlabs/precommit-template//.github/renovate/semanticCommits.json5",
+    // Shared preset from ninerealmlabs/repo-template. Renovate reads it from that repo's default
+    // branch on every run, so changes to the preset reach this repo without a `copier update`.
+    "github>ninerealmlabs/repo-template//.github/renovate/default.json5",
   ],
-  dependencyDashboardTitle: "Renovate Dashboard 🤖",
-  suppressNotifications: ["prEditedNotification", "prIgnoreNotification"],
+  // Add settings for this repo below. Copier writes this file only when it is absent, so edits here are kept.
   ignorePaths: ["/hugo/public/**", "/hugo/resources/**", "/hugo/themes/**"],
   packageRules: [
-    // disable python
     {
       description: ["Ignore all Python dependencies"],
       matchManagers: ["pep621", "pip_requirements", "pip_setup", "pyenv", "setup-cfg"],
