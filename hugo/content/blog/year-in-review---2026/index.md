@@ -1,6 +1,6 @@
 ---
 title: Year in Review - 2026
-date: 2026-12-25T12:11:58-05:00
+date: 2026-12-31
 authors:
   - name: ahgraber
     link: https://github.com/ahgraber
@@ -20,7 +20,7 @@ layout: single
 toc: true
 math: false
 plotly: false
-draft: true
+draft: false
 ---
 
 It's that time of the year (the end of the year), when I revisit the [predictions I made in January]({{< ref "/blog/predictions-2026" >}}) about my expectations for AI progress and shifts in the industry.
